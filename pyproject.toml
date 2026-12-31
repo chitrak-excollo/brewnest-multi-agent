@@ -1,0 +1,60 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "brewnest"
+version = "0.1.0"
+description = "Multi-Agent Customer Support Desk"
+requires-python = ">=3.11"
+
+dependencies = [
+    # AI and Agent Framework
+    "langchain==1.7.1",
+    "langchain-core==1.9.6",
+    "langgraph==1.3.6",
+
+    # LLM Providers
+    "langchain-openai==1.8.11",
+    "langchain-anthropic==1.9.3",
+    "openai==3.76.1",
+
+    # Database and Checkpointing
+    "pymongo==4.20.3",
+    "langgraph-checkpoint-mongodb==0.5.1",
+
+    # RAG and Vector Database
+    "chromadb==1.5.9",
+    "langchain-chroma==1.2.0",
+    "langchain-text-splitters==1.2.0",
+
+    # Configuration and Validation
+    "pydantic==2.14.4",
+    "pydantic-settings==2.14.2",
+    "python-dotenv==1.2.2",
+
+    # Frontend
+    "fastapi==0.170.1",
+    "uvicorn==0.58.0",
+    "itsdangerous==2.2.0",
+
+    # Tracing
+    "langsmith==0.18.2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==9.0.3",
+    "pytest-asyncio==1.3.0",
+    "pyyaml==6.0.3",
+    "httpx==0.29.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "src", "scripts"]
+markers = ["eval: runs the real agents and makes paid model calls"]
+addopts = "-m 'not eval'"

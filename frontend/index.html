@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BrewNest Customer Support</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="chat-page">
+    <div class="app-shell">
+        <aside class="sidebar">
+            <div>
+                <div class="brand">☕ BrewNest</div>
+                <div class="caption">Customer Support Assistant</div>
+            </div>
+
+            <button id="new-conversation" class="btn btn-block" type="button">New Conversation</button>
+        </aside>
+
+        <main class="main">
+            <header class="page-header">
+                <h1>☕ BrewNest Customer Support</h1>
+                <p>Your personal assistant for orders, refunds, delivery updates and store policies.</p>
+            </header>
+
+            <section class="chat-panel">
+                <div id="messages" class="messages"></div>
+                <div id="status-banner" class="banner hidden"></div>
+                <div id="confirm-row" class="confirm-row hidden">
+                    <button id="confirm-action" class="btn btn-primary" type="button">Confirm</button>
+                    <button id="cancel-action" class="btn" type="button">Cancel</button>
+                </div>
+                <div id="thinking" class="spinner hidden">BrewNest is thinking...</div>
+                <form id="chat-form" class="composer">
+                    <textarea id="chat-input" rows="1" placeholder="Type your message here..."></textarea>
+                    <button id="send-button" class="btn btn-primary" type="submit">Send</button>
+                </form>
+            </section>
+        </main>
+    </div>
+    <script src="/js/chat.js"></script>
+</body>
+</html>

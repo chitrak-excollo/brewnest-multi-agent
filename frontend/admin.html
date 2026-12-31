@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BrewNest Admin Dashboard</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <section id="login-view" class="login-wrap hidden">
+        <form id="login-form" class="login-card">
+            <h1>☕ BrewNest Admin Login</h1>
+            <label>
+                Admin ID
+                <input id="admin-id" class="field" type="text" autocomplete="username">
+            </label>
+            <label>
+                Password
+                <input id="admin-password" class="field" type="password" autocomplete="current-password">
+            </label>
+            <div id="login-error" class="banner error hidden"></div>
+            <button class="btn btn-primary" type="submit">Login</button>
+            <a href="/">Back to customer chat</a>
+        </form>
+    </section>
+
+    <div id="dashboard-view" class="app-shell hidden">
+        <aside class="sidebar">
+            <div>
+                <div class="brand">☕ BrewNest Admin</div>
+                <div id="logged-in-as" class="caption"></div>
+            </div>
+            <button id="refresh-dashboard" class="btn btn-block" type="button">Refresh Dashboard</button>
+            <button id="logout" class="btn btn-block" type="button">Logout</button>
+            <a class="caption" href="/">Customer chat</a>
+            <div class="caption">Local development dashboard</div>
+        </aside>
+
+        <main class="main">
+            <header class="page-header">
+                <h1>BrewNest Admin Dashboard</h1>
+                <p>Manage refund requests and human approvals.</p>
+            </header>
+
+            <div id="admin-notice" class="banner info hidden"></div>
+            <div id="admin-error" class="banner error hidden"></div>
+            <div id="admin-loading" class="spinner hidden">Loading dashboard...</div>
+
+            <section id="metrics" class="metrics"></section>
+
+            <section>
+                <h2>Pending Refund Approvals</h2>
+                <div id="pending-list" class="pending-list"></div>
+            </section>
+
+            <section class="history">
+                <div class="toolbar">
+                    <h2>Refund History</h2>
+                    <label>
+                        Filter by status
+                        <select id="status-filter">
+                            <option value="All">All</option>
+                            <option value="awaiting_approval">awaiting_approval</option>
+                            <option value="approved">approved</option>
+                            <option value="issued">issued</option>
+                            <option value="rejected">rejected</option>
+                        </select>
+                    </label>
+                </div>
+                <div id="history-empty" class="banner info hidden">No refund records found.</div>
+                <div id="history-table" class="table-wrap"></div>
+            </section>
+        </main>
+    </div>
+    <script src="/js/admin.js"></script>
+</body>
+</html>
